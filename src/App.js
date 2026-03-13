@@ -1,25 +1,60 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Cart from "./pages/Cart";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+
+import AdminProducts from "./pages/AdminProducts";
+import AdminLayout from "./layout/AdminLayout";
+import AdminDashboard from "./pages/AdminDashboard";
+import AddProduct from "./pages/AddProduct";
+
+import MainLayout from "./layout/MainLayout";
+import AdminRoute from "./components/AdminRoute";
 
 function App() {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+
+    <BrowserRouter>
+
+      <Routes>
+
+        {/* USER LAYOUT */}
+        <Route element={<MainLayout />}>
+
+          <Route index element={<Home />} />
+          <Route path="products" element={<Products />} />
+          <Route path="cart" element={<Cart />} />
+
+        </Route>
+
+        {/* AUTH */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+
+        {/* ADMIN PANEL */}
+        <Route
+          path="/admin/*"
+          element={
+            <AdminRoute>
+              <AdminLayout />
+            </AdminRoute>
+          }
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="add-product" element={<AddProduct />} />
+        </Route>
+
+      </Routes>
+
+    </BrowserRouter>
+
   );
+
 }
 
 export default App;
